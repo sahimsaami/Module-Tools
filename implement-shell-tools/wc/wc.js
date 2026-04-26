@@ -14,8 +14,8 @@ const files = args
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8");
 
-  const lines = text.split("\n").length;
-  const words = text.trim().split(/\s+/).length;
+  const lines = text.length === 0 ? 0 : text.split("\n").length;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   const chars = text.length;
 
   if (hasL) {
