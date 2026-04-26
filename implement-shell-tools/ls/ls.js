@@ -8,6 +8,7 @@ const showAll = args.includes("-a");
 const folder = args.find(a => !a.startsWith("-")) || ".";
 
 let files = fs.readdirSync(folder);
+files.sort();
 
 if (!showAll) {
   files = files.filter(file => !file.startsWith("."));
